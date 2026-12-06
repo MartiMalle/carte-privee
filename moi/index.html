@@ -641,6 +641,13 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
   44%  { opacity: 1; transform: perspective(700px) rotateY(12deg) rotateX(-4deg) scale(1.04); }
   100% { opacity: 0; transform: perspective(700px) rotateY(100deg) rotateX(-18deg) scale(.4); } }
 @media (prefers-reduced-motion: reduce) { .m-swarm { display: none; } .twt-stamp.leave { animation: none; } }
+
+/* Lisibilité sur téléphone : verre brun foncé sous le texte blanc, petits libellés agrandis */
+.whoami, .links, .works {
+  background: linear-gradient(160deg, rgba(40, 20, 6, .68), rgba(24, 11, 3, .80));
+  -webkit-backdrop-filter: blur(24px) saturate(115%); backdrop-filter: blur(24px) saturate(115%); }
+.company { font-size: 15px; line-height: 1.45; }
+.stat span, .works-label, .lbl { font-size: 13px; opacity: 1; }
 </style>
 </head>
 <body class="t-bleu">
