@@ -625,6 +625,7 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
 }
 /* Carte privée : onglet portfolio réservé au propriétaire */
 body:not(.is-owner) #panel-agence { display: none !important; }
+#agencyName { display: block; overflow-wrap: anywhere; }
 
 /* Essaim de pixels qui forme le « M », par-dessus le tampon et à la même place */
 /* 2,4 fois plus grand que le M, même centre : les pixels arrivent de loin sans être coupés */
@@ -649,7 +650,7 @@ body:not(.is-owner) #panel-agence { display: none !important; }
 <script>
 /* Toujours la dernière version : Safari peut rouvrir une copie ancienne de la carte */
 (function () {
-  var BUILD = '87a27479f6';
+  var BUILD = 'b80068741b';
   addEventListener('pageshow', function (event) { if (event.persisted) location.reload(); });
   if (!window.fetch || location.protocol !== 'https:') return;
   fetch('https://martimalle.github.io/carte-privee/version.json?t=' + Date.now(), { cache: 'no-store' })
