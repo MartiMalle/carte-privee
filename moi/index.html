@@ -649,6 +649,24 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
 .company { font-size: 15px; line-height: 1.45; }
 .stat span, .works-label, .lbl { font-size: 13px; opacity: 1; }
 </style>
+<script>
+/* Toujours la dernière version : Safari peut rouvrir une copie ancienne de la carte */
+(function () {
+  var BUILD = '5a530906d7';
+  addEventListener('pageshow', function (event) { if (event.persisted) location.reload(); });
+  if (!window.fetch || location.protocol !== 'https:') return;
+  fetch('https://martimalle.github.io/carte-privee/version.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (response) { return response.ok ? response.json() : null; })
+    .then(function (latest) {
+      if (!latest || !latest.build || latest.build === BUILD) return;
+      var url = new URL(location.href);
+      if (url.searchParams.get('v') === latest.build) return;  /* déjà rechargée : pas de boucle */
+      url.searchParams.set('v', latest.build);
+      location.replace(url.toString());
+    })
+    .catch(function () { /* hors connexion : la copie affichée reste utilisable */ });
+})();
+</script>
 </head>
 <body class="t-bleu">
 <!-- Fond liquide : formes qui dérivent et se déforment lentement derrière le verre -->
@@ -4394,9 +4412,8 @@ var qrcode = function() {
   // ---------- Mode propriétaire (?moi) / visiteur (?visiteur) ----------
   // /moi/ : adresse propriétaire permanente (raccourci de l'écran d'accueil sur iPhone, qui perd le « ?moi »)
   const onOwnerPage = /\/moi\/(index\.html)?$/.test(location.pathname);
-  // /moi/ : mon interface ; adresse publique (QR) : celle de l'interlocuteur, sur tous les téléphones
-  safeStorage.remove(OWNER_KEY);  // efface le mode propriétaire retenu par les versions précédentes
-  const isOwner = onOwnerPage || params.has('moi');
+  safeStorage.remove(OWNER_KEY);  // réglage des anciennes versions, plus utilisé
+  const isOwner = true;  // page fixe : mon interface
   document.body.classList.toggle('is-owner', isOwner);
 
   // ---------- Mon interface : rubriques repliées par défaut, mémorisé sur l'appareil ----------
