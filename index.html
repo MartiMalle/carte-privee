@@ -3189,6 +3189,7 @@ var qrcode = function() {
     },
     fr: {
       title: 'Directeur de création',
+      roles: 'Réalisateur · Illustrateur 2D et 3D · Spécialiste en IA · Spécialiste en production de jumeaux numériques',
        // film motion design de 68 s, voix off d'après le CV (src/motion)
       
       cvUrl: `${SITE_URL}cv/CV-Mamadou-Malle-2026.pdf`, // mon CV, partagé par WhatsApp depuis mon téléphone
@@ -3196,6 +3197,7 @@ var qrcode = function() {
     },
     en: {
       title: 'Creative Director',
+      roles: 'Film director · 2D & 3D illustrator · AI specialist · Digital twin production specialist',
       
        // version anglaise de la présentation
       cvUrl: `${SITE_URL}cv/CV-Mamadou-Malle-2026-EN.pdf`,
@@ -3368,7 +3370,7 @@ var qrcode = function() {
       `N:${vEsc(p.lastName)};${vEsc(p.firstName)};;;`,
       `FN:${vEsc(fullName)}`,
       p.company && `ORG:${vEsc(p.company)}`,
-      p.title && `TITLE:${vEsc(p.title)}`,
+      p.title && `TITLE:${vEsc([p.title, p.roles].filter(Boolean).join(' · '))}`,
       ...PHONES.filter(t => p[t.key]).map(t => `TEL;TYPE=${t.vType}:${p[t.key]}`),
       ...EMAILS.filter(e => p[e.key]).map(e => `EMAIL;TYPE=${e.vType}:${p[e.key]}`),
       p.office && `ADR;TYPE=WORK:;;${vEsc(p.office.place)};${vEsc(p.office.city)};;;${vEsc(p.office.country)}`,
@@ -3389,7 +3391,7 @@ var qrcode = function() {
       `N:${vEsc(p.lastName)};${vEsc(p.firstName)};;;`,
       `FN:${vEsc([p.firstName, p.lastName].filter(Boolean).join(' '))}`,
       p.company && `ORG:${vEsc(p.company)}`,
-      p.title && `TITLE:${vEsc(p.title)}`,
+      p.title && `TITLE:${vEsc([p.title, p.roles].filter(Boolean).join(' · '))}`,
       ...PHONES.filter(t => p[t.key]).map(t => `TEL;TYPE=${t.vType}:${p[t.key].replace(/\s/g, '')}`),
       ...EMAILS.filter(e => p[e.key]).map(e => `EMAIL;TYPE=${e.vType}:${p[e.key]}`),
       p.office && `ADR;TYPE=WORK:;;${vEsc(p.office.place)};${vEsc(p.office.city)};;;${vEsc(p.office.country)}`,
@@ -3485,8 +3487,8 @@ var qrcode = function() {
     }));
     $('vTitle').textContent = p.title;
     $('vTitle').hidden = !p.title;
-    $('vCompany').textContent = p.company;
-    $('vCompany').hidden = !p.company;
+    $('vCompany').textContent = p.roles || '';
+    $('vCompany').hidden = !p.roles;
     renderSlides(p);
     renderQr(p);
     renderLinks($('links'), linkItems(p));
@@ -4590,13 +4592,14 @@ var qrcode = function() {
     return `<table cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;color:#000;font-size:13px;line-height:18px">
 <tr><td style="font-size:16px;font-weight:bold;text-transform:uppercase">${esc(p.firstName)} ${esc(p.lastName)}</td></tr>
 <tr><td style="font-weight:bold">${esc(p.title)}</td></tr>
+<tr><td>${esc(p.roles)}</td></tr>
 <tr><td style="padding-top:8px"><a href="tel:${p.phoneMobile.replace(/[^\d+]/g, '')}" style="color:#000;text-decoration:none">${esc(p.phoneMobile)}</a></td></tr>
 </table>`;
   }
   $('signatureBtn').addEventListener('click', async () => {
     const p = state.profile;
     const html = signatureHtml(p);
-    const text = `${p.firstName} ${p.lastName}\n${p.title}\n${p.company}\n${p.phoneMobile}`;
+    const text = `${p.firstName} ${p.lastName}\n${p.title}\n${p.roles}\n${p.phoneMobile}`;
     try {
       if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
         await navigator.clipboard.write([new ClipboardItem({
