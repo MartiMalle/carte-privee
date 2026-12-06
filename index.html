@@ -4393,9 +4393,9 @@ var qrcode = function() {
   // ---------- Mode propriétaire (?moi) / visiteur (?visiteur) ----------
   // /moi/ : adresse propriétaire permanente (raccourci de l'écran d'accueil sur iPhone, qui perd le « ?moi »)
   const onOwnerPage = /\/moi\/(index\.html)?$/.test(location.pathname);
-  if (params.has('moi') || onOwnerPage) safeStorage.set(OWNER_KEY, '1');
-  if (params.has('visiteur')) safeStorage.remove(OWNER_KEY);
-  const isOwner = safeStorage.get(OWNER_KEY) === '1';
+  // /moi/ : mon interface ; adresse publique (QR) : celle de l'interlocuteur, sur tous les téléphones
+  safeStorage.remove(OWNER_KEY);  // efface le mode propriétaire retenu par les versions précédentes
+  const isOwner = onOwnerPage || params.has('moi');
   document.body.classList.toggle('is-owner', isOwner);
 
   // ---------- Mon interface : rubriques repliées par défaut, mémorisé sur l'appareil ----------
