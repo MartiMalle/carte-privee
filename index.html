@@ -623,10 +623,8 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
   .cta, .works.in-view .stat, .works.in-view .award, .works.in-view .chip, .marquee-track, .nc-follow, .history-list li, .salon-qr.flip { animation: none !important; }
   .toast, .lang-drop { transition: none; }
 }
-/* Carte privée : pas d'onglet agence */
-#tab-agence, #panel-agence, body:not(.is-owner) #panel-agence { display: none !important; }
-.tabbar { grid-template-columns: repeat(2, 1fr); }
-.tab-drop { width: calc((100% - 10px) / 2); }
+/* Carte privée : onglet portfolio réservé au propriétaire */
+body:not(.is-owner) #panel-agence { display: none !important; }
 
 /* Essaim de pixels qui forme le « M », par-dessus le tampon et à la même place */
 /* 2,4 fois plus grand que le M, même centre : les pixels arrivent de loin sans être coupés */
@@ -651,7 +649,7 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
 <script>
 /* Toujours la dernière version : Safari peut rouvrir une copie ancienne de la carte */
 (function () {
-  var BUILD = '5a530906d7';
+  var BUILD = '87a27479f6';
   addEventListener('pageshow', function (event) { if (event.persisted) location.reload(); });
   if (!window.fetch || location.protocol !== 'https:') return;
   fetch('https://martimalle.github.io/carte-privee/version.json?t=' + Date.now(), { cache: 'no-store' })
@@ -3230,7 +3228,7 @@ var qrcode = function() {
       title: 'Directeur de création',
       roles: 'Réalisateur · Illustrateur 2D et 3D · Spécialiste en IA · Spécialiste en production de jumeaux numériques',
        // film motion design de 68 s, voix off d'après le CV (src/motion)
-      
+      portfolio: 'https://martimalle.github.io/portfolio/',
       cvUrl: `https://martimalle.github.io/carte/cv/CV-Mamadou-Malle-2026.pdf`, // mon CV, partagé par WhatsApp depuis mon téléphone
       bio: "Directeur de création, je transforme des briefs en campagnes depuis vingt ans, au Mali puis en Guinée. Graphiste et vidéaste de formation, je construis des plateformes de marque et des campagnes 360° pour plus de 60 marques et institutions, d’Orange à l’UNICEF. Film, motion 3D et IA générative font partie de mes outils au quotidien.",
     },
@@ -3238,7 +3236,7 @@ var qrcode = function() {
       title: 'Creative Director',
       roles: 'Film director · 2D & 3D illustrator · AI specialist · Digital twin production specialist',
       
-       // version anglaise de la présentation
+      portfolio: 'https://martimalle.github.io/portfolio/', // version anglaise de la présentation
       cvUrl: `https://martimalle.github.io/carte/cv/CV-Mamadou-Malle-2026-EN.pdf`,
       bio: "As a Creative Director, I have been turning briefs into campaigns for twenty years, first in Mali, then in Guinea. A graphic designer and video maker by training, I build brand platforms and 360° campaigns for more than 60 brands and institutions, from Orange to UNICEF. Film, 3D motion and generative AI are part of my everyday toolkit.",
     },
@@ -3267,15 +3265,15 @@ var qrcode = function() {
   /** Textes de l'interface en français et en anglais. */
   const I18N_DEFAULT = Object.freeze({
     fr: {
-      kicker: 'Carte de visite', 'tab.card': 'Ma carte', 'tab.whatsapp': 'Mon WhatsApp', 'tab.agency': 'Présentation Agence',
+      kicker: 'Carte de visite', 'tab.card': 'Ma carte', 'tab.whatsapp': 'Mon WhatsApp', 'tab.agency': 'Mon portfolio',
       'menu.online': 'Ma carte en ligne', 'menu.onlineSub': 'Ouvre cette page (Internet)', 'menu.offline': 'Ma carte sans connexion', 'menu.offlineSub': 'Mes contacts directement, sans Internet',
       'card.offTitle': 'Ma carte sans connexion', 'card.offText': "Scannez avec l'appareil photo : mes coordonnées s'ajoutent à vos contacts, sans Internet. Touchez le code pour l'agrandir.",
       'hint.offline': "Scannez maintenant : mes coordonnées s'enregistrent sans Internet.",
       'card.capTitle': 'Ma carte en ligne', 'card.capText': "Scannez pour ouvrir cette carte et m'ajouter à vos contacts. Touchez le code : il s'agrandit 5 secondes.",
       'wa.capTitle': 'Écrivez-moi sur WhatsApp', 'wa.open': 'Ouvrir WhatsApp →',
-      'agency.capTitle': "Découvrez l'agence", 'agency.deckName': '', 'agency.present': 'Voir la présentation →', 'agency.site': 'Visiter le site →',
-      'agency.shareWa': 'Partager la présentation sur WhatsApp', 'agency.shareText': '',
-      'hint.card': 'Scannez maintenant pour ouvrir ma carte.', 'hint.whatsapp': "Scannez maintenant pour m'écrire sur WhatsApp.", 'hint.agency': "Scannez maintenant pour découvrir l'agence.",
+      'agency.capTitle': 'Découvrez mon portfolio', 'agency.deckName': '', 'agency.present': 'Voir la présentation →', 'agency.site': 'Voir mon portfolio →',
+      'agency.shareWa': 'Partager mon portfolio sur WhatsApp', 'agency.shareText': 'Découvrez le portfolio de Mamadou Mallé :',
+      'hint.card': 'Scannez maintenant pour ouvrir ma carte.', 'hint.whatsapp': "Scannez maintenant pour m'écrire sur WhatsApp.", 'hint.agency': 'Scannez maintenant pour voir mon portfolio.',
       'qr.aria': 'Afficher le QR code en grand',
       'cta.add': 'Ajouter à mes contacts', 'cta.book': 'Prendre rendez-vous',
       'book.message': 'Bonjour Mamadou, je souhaiterais planifier un rendez-vous avec vous.',
@@ -3299,21 +3297,21 @@ var qrcode = function() {
       'history.kicker': 'Mes rencontres', 'history.title1': 'Les personnes', 'history.title2': 'rencontrées',
       'history.empty': 'Les contacts enregistrés avec l’icône apparaîtront ici (uniquement sur cet appareil).',
       'history.export': 'Exporter en tableau (CSV)', 'history.follow': 'Relancer sur WhatsApp →',
-      'salon.exit': 'Touchez l’écran pour quitter', 'salon.card': 'Ma carte', 'salon.whatsapp': 'Mon WhatsApp', 'salon.agency': 'Présentation Agence',
+      'salon.exit': 'Touchez l’écran pour quitter', 'salon.card': 'Ma carte', 'salon.whatsapp': 'Mon WhatsApp', 'salon.agency': 'Mon portfolio',
       'toast.signature': 'Signature copiée : collez-la dans Outlook (Paramètres › Signature).', 'toast.signatureFail': 'Copie impossible sur cet appareil.',
       'toast.contact': 'Fiche contact prête : touchez « Créer un contact ».', 'toast.image': "L'image est prête.",
       'vcard.note': 'Carte en ligne', 'signature.link': 'Ma carte de visite →',
     },
     en: {
-      kicker: 'Business card', 'tab.card': 'My card', 'tab.whatsapp': 'My WhatsApp', 'tab.agency': 'Agency overview',
+      kicker: 'Business card', 'tab.card': 'My card', 'tab.whatsapp': 'My WhatsApp', 'tab.agency': 'My portfolio',
       'menu.online': 'My online card', 'menu.onlineSub': 'Opens this page (internet)', 'menu.offline': 'My offline card', 'menu.offlineSub': 'My contact details, no internet needed',
       'card.offTitle': 'My offline card', 'card.offText': 'Scan with the camera: my details go straight into your contacts, no internet needed. Tap the code to enlarge it.',
       'hint.offline': 'Scan now: my details save without internet.',
       'card.capTitle': 'My online card', 'card.capText': 'Scan to open this card and add me to your contacts. Tap the code: it grows for 5 seconds.',
       'wa.capTitle': 'Message me on WhatsApp', 'wa.open': 'Open WhatsApp →',
-      'agency.capTitle': 'Discover the agency', 'agency.deckName': '', 'agency.present': 'View the presentation →', 'agency.site': 'Visit the website →',
-      'agency.shareWa': 'Share the presentation on WhatsApp', 'agency.shareText': '',
-      'hint.card': 'Scan now to open my card.', 'hint.whatsapp': 'Scan now to message me on WhatsApp.', 'hint.agency': 'Scan now to discover the agency.',
+      'agency.capTitle': 'Discover my portfolio', 'agency.deckName': '', 'agency.present': 'View the presentation →', 'agency.site': 'View my portfolio →',
+      'agency.shareWa': 'Share my portfolio on WhatsApp', 'agency.shareText': 'Discover Mamadou Mallé’s portfolio:',
+      'hint.card': 'Scan now to open my card.', 'hint.whatsapp': 'Scan now to message me on WhatsApp.', 'hint.agency': 'Scan now to view my portfolio.',
       'qr.aria': 'Show the QR code larger',
       'cta.add': 'Add to my contacts', 'cta.book': 'Book a meeting',
       'book.message': 'Hello Mamadou, I would like to schedule a meeting with you.',
@@ -3337,7 +3335,7 @@ var qrcode = function() {
       'history.kicker': 'People I met', 'history.title1': 'Contacts', 'history.title2': 'I met',
       'history.empty': 'Contacts saved with the icon will appear here (on this device only).',
       'history.export': 'Export as spreadsheet (CSV)', 'history.follow': 'Follow up on WhatsApp →',
-      'salon.exit': 'Tap the screen to exit', 'salon.card': 'My card', 'salon.whatsapp': 'My WhatsApp', 'salon.agency': 'Agency overview',
+      'salon.exit': 'Tap the screen to exit', 'salon.card': 'My card', 'salon.whatsapp': 'My WhatsApp', 'salon.agency': 'My portfolio',
       'toast.signature': 'Signature copied: paste it in Outlook (Settings › Signature).', 'toast.signatureFail': 'Copy is not available on this device.',
       'toast.contact': 'Contact card ready: tap “Create New Contact”.', 'toast.image': 'Your image is ready.',
       'vcard.note': 'Online card', 'signature.link': 'My business card →',
@@ -3574,13 +3572,13 @@ var qrcode = function() {
   }
 
   function renderAgency(p) {
-    const url = p.presentation || p.website;
+    const url = p.portfolio;
     $('qrAgency').hidden = !url;
     $('agencyShare').hidden = !url;
     $('agencyCaption').hidden = !url;
     if (!url) return;
     $('qrAgency').innerHTML = qrToSvg(makeQr(url));
-    $('agencyName').textContent = p.company;
+    $('agencyName').textContent = prettyUrl(url);
     $('agencyLink').href = url;
     $('agencyLink').textContent = t(p.presentation ? 'agency.present' : 'agency.site');
     // Partage via WhatsApp : message prêt à envoyer, le destinataire est choisi dans WhatsApp
@@ -4170,7 +4168,7 @@ var qrcode = function() {
   }, true);
 
   // ---------- Onglets dans la carte : Ma carte, Mon WhatsApp, Présentation Agence ----------
-  const TAB_ORDER = ['card', 'whatsapp'];
+  const TAB_ORDER = ['card', 'whatsapp', 'agence'];
   let currentTab = 'card';
 
   function showTab(name) {
@@ -4627,7 +4625,7 @@ var qrcode = function() {
     return [
       { label: t('salon.card'), url: cardUrl('salon') },
       digits && { label: t('salon.whatsapp'), url: `https://wa.me/${digits}` },
-      (p.presentation || p.website) && { label: t('salon.agency'), url: p.presentation || p.website },
+      p.portfolio && { label: t('salon.agency'), url: p.portfolio },
     ].filter(Boolean);
   }
   function showSalonItem() {
