@@ -337,14 +337,16 @@ body { background: transparent; }
 .card.play .tabbar { animation: blur-up .7s .88s var(--ease-out) backwards; }
 /* Onglet « Ma carte » à menu déroulant : en ligne / sans connexion */
 .tabbar { z-index: 5; }
-.tab[data-tab="card"]::after { content: ""; display: inline-block; width: 5px; height: 5px; margin-left: 5px; vertical-align: 2px;
+.tab[aria-haspopup="menu"]::after { content: ""; display: inline-block; width: 5px; height: 5px; margin-left: 5px; vertical-align: 2px;
   border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(45deg); transition: transform .3s var(--ease-pop); }
-.tab[data-tab="card"][aria-expanded="true"]::after { transform: translateY(2px) rotate(-135deg); }
+.tab[aria-haspopup="menu"][aria-expanded="true"]::after { transform: translateY(2px) rotate(-135deg); }
 .tab-menu { position: absolute; top: calc(100% + 8px); left: 0; z-index: 10; width: min(250px, 100%); padding: 6px; border-radius: 20px;
   background: linear-gradient(180deg, rgba(92, 50, 16, .98), rgba(40, 20, 6, .98));
   box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 0 0 1px rgba(255,255,255,.14), 0 18px 40px rgba(0,0,0,.45);
   transform-origin: 20% 0; animation: menu-drop .38s var(--ease-pop); }
 .tab-menu[hidden] { display: none; }
+.tab-menu.align-right { left: auto; right: 0; transform-origin: 80% 0; }
+a.tab-menu-item { color: #fff; text-decoration: none; text-align: left; }
 @keyframes menu-drop { from { opacity: 0; transform: translateY(-8px) scale(.92); } }
 .tab-menu-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px; border: 0; border-radius: 14px; background: none;
   color: #fff; text-align: left; cursor: pointer; transition: background .2s; }
@@ -626,6 +628,7 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
 /* Carte privée : onglet portfolio réservé au propriétaire */
 body:not(.is-owner) #panel-agence { display: none !important; }
 #agencyName { display: block; overflow-wrap: anywhere; }
+#cvMenuPortfolio { display: none !important; } /* le portfolio a déjà son onglet */
 
 /* Essaim de pixels qui forme le « M », par-dessus le tampon et à la même place */
 /* 2,4 fois plus grand que le M, même centre : les pixels arrivent de loin sans être coupés */
@@ -650,7 +653,7 @@ body:not(.is-owner) #panel-agence { display: none !important; }
 <script>
 /* Toujours la dernière version : Safari peut rouvrir une copie ancienne de la carte */
 (function () {
-  var BUILD = 'a26a1bceab';
+  var BUILD = 'd9b2e72b17';
   addEventListener('pageshow', function (event) { if (event.persisted) location.reload(); });
   if (!window.fetch || location.protocol !== 'https:') return;
   fetch('https://martimalle.github.io/carte-privee/version.json?t=' + Date.now(), { cache: 'no-store' })
@@ -718,10 +721,26 @@ body:not(.is-owner) #panel-agence { display: none !important; }
             <span><strong data-i18n="menu.offline"></strong><small data-i18n="menu.offlineSub"></small></span>
           </button>
         </div>
+        <div class="tab-menu align-right" id="agencyMenu" role="menu" hidden>
+          <a class="tab-menu-item" id="agencyMenuLink" role="menuitem" target="_blank" rel="noopener">
+            <span class="tab-menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span>
+            <span><strong data-i18n="menu.agency"></strong><small data-i18n="menu.agencySub"></small></span>
+          </a>
+        </div>
+        <div class="tab-menu align-right" id="cvMenu" role="menu" hidden>
+          <a class="tab-menu-item" id="cvMenuLink" role="menuitem" target="_blank" rel="noopener">
+            <span class="tab-menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M8.5 12.5h7M8.5 16h4.5"/></svg></span>
+            <span><strong data-i18n="menu.cv"></strong><small data-i18n="menu.cvSub"></small></span>
+          </a>
+          <a class="tab-menu-item" id="cvMenuPortfolio" role="menuitem" target="_blank" rel="noopener">
+            <span class="tab-menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span>
+            <span><strong data-i18n="menu.portfolio"></strong><small data-i18n="menu.portfolioSub"></small></span>
+          </a>
+        </div>
         <button class="tab is-active" type="button" role="tab" id="tab-card" data-tab="card" aria-selected="true" aria-controls="panel-card" aria-haspopup="menu" aria-expanded="false" data-i18n="tab.card"></button>
         <button class="tab" type="button" role="tab" id="tab-whatsapp" data-tab="whatsapp" aria-selected="false" aria-controls="panel-whatsapp" data-i18n="tab.whatsapp"></button>
-        <button class="tab" type="button" role="tab" id="tab-agence" data-tab="agence" aria-selected="false" aria-controls="panel-agence" data-i18n="tab.agency"></button>
-        <button class="tab" type="button" role="tab" id="tab-cv" data-tab="cv" aria-selected="false" aria-controls="panel-cv" data-i18n="tab.cv"></button>
+        <button class="tab" type="button" role="tab" id="tab-agence" data-tab="agence" aria-selected="false" aria-controls="panel-agence" aria-haspopup="menu" aria-expanded="false" data-i18n="tab.agency"></button>
+        <button class="tab" type="button" role="tab" id="tab-cv" data-tab="cv" aria-selected="false" aria-controls="panel-cv" aria-haspopup="menu" aria-expanded="false" data-i18n="tab.cv"></button>
       </div>
       <div class="tab-panels">
         <div class="scan tab-panel" id="panel-card" role="tabpanel" aria-labelledby="tab-card">
@@ -3210,6 +3229,7 @@ var qrcode = function() {
 
   /** Adresse publique de la carte (GitHub Pages). */
   const SITE_URL = 'https://martimalle.github.io/carte-privee/';
+  const PORTFOLIO_URL = 'https://martimalle.github.io/portfolio/'; // mon portfolio, ouvert depuis le menu de l'onglet Mon CV
 
   /** Les 5 photos du diaporama, intégrées au site. La photo 1 sert aussi pour la fiche contact et les images. */
   const BUILTIN_PHOTOS = Object.freeze({
@@ -3272,6 +3292,9 @@ var qrcode = function() {
   const I18N_DEFAULT = Object.freeze({
     fr: {
       kicker: 'Carte de visite', 'tab.card': 'Ma carte', 'tab.whatsapp': 'Mon WhatsApp', 'tab.agency': 'Mon portfolio',
+      'menu.agency': 'Afficher mon portfolio', 'menu.agencySub': 'S’ouvre comme une page web',
+      'menu.cv': 'Afficher mon CV', 'menu.cvSub': 'S’ouvre comme une page web',
+      'menu.portfolio': 'Afficher mon portfolio', 'menu.portfolioSub': 'S’ouvre comme une page web',
       'menu.online': 'Ma carte en ligne', 'menu.onlineSub': 'Ouvre cette page (Internet)', 'menu.offline': 'Ma carte sans connexion', 'menu.offlineSub': 'Mes contacts directement, sans Internet',
       'card.offTitle': 'Ma carte sans connexion', 'card.offText': "Scannez avec l'appareil photo : mes coordonnées s'ajoutent à vos contacts, sans Internet. Touchez le code pour l'agrandir.",
       'hint.offline': "Scannez maintenant : mes coordonnées s'enregistrent sans Internet.",
@@ -3312,6 +3335,9 @@ var qrcode = function() {
     },
     en: {
       kicker: 'Business card', 'tab.card': 'My card', 'tab.whatsapp': 'My WhatsApp', 'tab.agency': 'My portfolio',
+      'menu.agency': 'Open my portfolio', 'menu.agencySub': 'Opens as a web page',
+      'menu.cv': 'Open my CV', 'menu.cvSub': 'Opens as a web page',
+      'menu.portfolio': 'Open my portfolio', 'menu.portfolioSub': 'Opens as a web page',
       'menu.online': 'My online card', 'menu.onlineSub': 'Opens this page (internet)', 'menu.offline': 'My offline card', 'menu.offlineSub': 'My contact details, no internet needed',
       'card.offTitle': 'My offline card', 'card.offText': 'Scan with the camera: my details go straight into your contacts, no internet needed. Tap the code to enlarge it.',
       'hint.offline': 'Scan now: my details save without internet.',
@@ -3579,6 +3605,8 @@ var qrcode = function() {
     if (!p.cvUrl) return;
     $('qrCv').innerHTML = qrToSvg(makeQr(p.cvUrl));
     $('cvLink').href = p.cvUrl;
+    $('cvMenuLink').href = p.cvUrl;
+    $('cvMenuPortfolio').href = PORTFOLIO_URL;
   }
 
   // ---------- Mes CV : partage via WhatsApp (bouton visible par moi seul) ----------
@@ -3593,6 +3621,7 @@ var qrcode = function() {
 
   function renderAgency(p) {
     const url = p.portfolio;
+    $('agencyMenuLink').href = url;
     $('qrAgency').hidden = !url;
     $('agencyShare').hidden = !url;
     $('agencyCaption').hidden = !url;
@@ -4097,7 +4126,7 @@ var qrcode = function() {
   }
 
   async function flipCard(direction) {
-    if (flipping || isZoomed || !$('cardMenu').hidden || document.documentElement.classList.contains('tilt-flat')
+    if (flipping || isZoomed || anyTabMenuOpen() || document.documentElement.classList.contains('tilt-flat')
       || document.body.classList.contains('nc-open') || document.body.classList.contains('open')) return;
     flipping = true;
     cardStage.classList.add('is-flipping');
@@ -4214,20 +4243,32 @@ var qrcode = function() {
     drop.classList.add('stretch');
   }
 
+  // Onglets à menu déroulant : un premier toucher ouvre l'onglet, un second déplie son menu
+  const TAB_MENUS = { card: 'cardMenu', agence: 'agencyMenu', cv: 'cvMenu' };
+  const anyTabMenuOpen = () => Object.values(TAB_MENUS).some(id => !$(id).hidden);
+
   document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => {
-    if (tab.dataset.tab === 'card') {
-      if (currentTab === 'card') toggleCardMenu();
-      else showTab('card');
-      return;
-    }
-    toggleCardMenu(false);
-    showTab(tab.dataset.tab);
+    const name = tab.dataset.tab;
+    if (TAB_MENUS[name] && currentTab === name) { toggleTabMenu(name); return; }
+    closeTabMenus();
+    showTab(name);
   }));
 
-  function toggleCardMenu(open = $('cardMenu').hidden) {
-    $('cardMenu').hidden = !open;
-    $('tab-card').setAttribute('aria-expanded', String(open));
+  function closeTabMenus() {
+    Object.entries(TAB_MENUS).forEach(([name, id]) => {
+      $(id).hidden = true;
+      $(`tab-${name}`).setAttribute('aria-expanded', 'false');
+    });
   }
+
+  function toggleTabMenu(name, open = $(TAB_MENUS[name]).hidden) {
+    closeTabMenus();
+    if (!open) return;
+    $(TAB_MENUS[name]).hidden = false;
+    $(`tab-${name}`).setAttribute('aria-expanded', 'true');
+  }
+
+  function toggleCardMenu(open = $('cardMenu').hidden) { toggleTabMenu('card', open); }
 
   function setCardMode(mode) {
     cardMode = mode;
@@ -4248,10 +4289,11 @@ var qrcode = function() {
     setCardMode(item.dataset.cardMode);
     toggleCardMenu(false);
   }));
+  document.querySelectorAll('a.tab-menu-item').forEach(link => link.addEventListener('click', () => closeTabMenus()));
   document.addEventListener('click', e => {
-    if (!$('cardMenu').hidden && !e.target.closest('#cardMenu, #tab-card')) toggleCardMenu(false);
+    if (anyTabMenuOpen() && !e.target.closest('.tab-menu, .tab[aria-haspopup="menu"]')) closeTabMenus();
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleCardMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTabMenus(); });
 
   // ---------- Le nom s'anime toutes les 2 secondes ----------
   const NAME_ANIM_MS = 2000;
