@@ -651,7 +651,7 @@ body:not(.is-owner) #panel-agence { display: none !important; }
 <script>
 /* Toujours la dernière version : Safari peut rouvrir une copie ancienne de la carte */
 (function () {
-  var BUILD = 'aac51b548d';
+  var BUILD = '4967673a7f';
   addEventListener('pageshow', function (event) { if (event.persisted) location.reload(); });
   if (!window.fetch || location.protocol !== 'https:') return;
   fetch('https://martimalle.github.io/carte-privee/version.json?t=' + Date.now(), { cache: 'no-store' })
@@ -3965,6 +3965,7 @@ var qrcode = function() {
   }
 
   // ---------- 3D : inclinaison au doigt, à la souris et au gyroscope ----------
+  const TILT_ENABLED = false; // carte privée : la carte reste à plat
   const TILT_MAX_X_DEG = 8;
   const TILT_MAX_Y_DEG = 11;
   const TILT_SMOOTHING = 0.08;
@@ -3997,13 +3998,13 @@ var qrcode = function() {
 
   // iPhone : l'accès au gyroscope se demande au premier toucher
   const Orientation = window.DeviceOrientationEvent;
-  if (Orientation && typeof Orientation.requestPermission === 'function') {
+  if (TILT_ENABLED && Orientation && typeof Orientation.requestPermission === 'function') {
     document.addEventListener('touchend', () => {
       Orientation.requestPermission()
         .then(status => { if (status === 'granted') window.addEventListener('deviceorientation', onOrientation); })
         .catch(err => console.warn('Gyroscope indisponible', err));
     }, { once: true });
-  } else if (Orientation) {
+  } else if (TILT_ENABLED && Orientation) {
     window.addEventListener('deviceorientation', onOrientation);
   }
 
@@ -4033,12 +4034,11 @@ var qrcode = function() {
     }
     requestAnimationFrame(tiltFrame);
   }
-  if (!prefersReducedMotion()) requestAnimationFrame(tiltFrame);
+  if (TILT_ENABLED && !prefersReducedMotion()) requestAnimationFrame(tiltFrame);
 
   // ---------- Retournement de la carte (glisser à gauche ou à droite) ----------
   // La carte tourne jusqu'à la tranche (90°), puis repart de l'autre côté (-90° -> 0°) :
   // le « dos » montre exactement la même face, sans copie de la carte (tout reste cliquable).
-  const FLIP_ENABLED = false; // carte privée : pas d'effet de retournement
   const FLIP_MIN_DISTANCE_PX = 50;
   const FLIP_MAX_DURATION_MS = 700;
   const FLIP_HALF_IN_MS = 320;
@@ -4079,7 +4079,7 @@ var qrcode = function() {
   }
 
   async function flipCard(direction) {
-    if (!FLIP_ENABLED || flipping || isZoomed || !$('cardMenu').hidden || document.documentElement.classList.contains('tilt-flat')
+    if (flipping || isZoomed || !$('cardMenu').hidden || document.documentElement.classList.contains('tilt-flat')
       || document.body.classList.contains('nc-open') || document.body.classList.contains('open')) return;
     flipping = true;
     cardStage.classList.add('is-flipping');
@@ -4128,7 +4128,7 @@ var qrcode = function() {
     const dy = y - flipStart.y;
     const quick = performance.now() - flipStart.time < FLIP_MAX_DURATION_MS;
     flipStart = null;
-    if (!FLIP_ENABLED || !quick || Math.abs(dx) < FLIP_MIN_DISTANCE_PX || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (!quick || Math.abs(dx) < FLIP_MIN_DISTANCE_PX || Math.abs(dx) < Math.abs(dy) * 1.5) return;
     suppressClickUntil = performance.now() + 400; // un glissement ne doit pas aussi changer de photo
     flipCard(dx < 0 ? 'left' : 'right');
   }
@@ -4140,7 +4140,7 @@ var qrcode = function() {
   // Toucher ou clic sur un bord de la carte (hors boutons, onglets et QR) : elle tourne de ce côté
   const FLIP_EDGE_RATIO = 0.22;
   $('card').addEventListener('click', e => {
-    if (!FLIP_ENABLED || e.target.closest('button, a, .tabbar, .tab-menu, .qr, input, textarea')) return;
+    if (e.target.closest('button, a, .tabbar, .tab-menu, .qr, input, textarea')) return;
     const r = $('card').getBoundingClientRect();
     const ratio = (e.clientX - r.left) / r.width;
     if (ratio > FLIP_EDGE_RATIO && ratio < 1 - FLIP_EDGE_RATIO) return; // le centre garde son rôle (photo suivante)
@@ -4165,7 +4165,7 @@ var qrcode = function() {
     }
     setTimeout(autoFlipLoop, FLIP_AUTO_PAUSE_MS);
   }
-  if (FLIP_ENABLED && !prefersReducedMotion()) setTimeout(autoFlipLoop, FLIP_AUTO_START_MS);
+  if (!prefersReducedMotion()) setTimeout(autoFlipLoop, FLIP_AUTO_START_MS);
   $('card').addEventListener('click', e => {
     if (performance.now() < suppressClickUntil) { e.stopPropagation(); e.preventDefault(); }
   }, true);
