@@ -651,7 +651,7 @@ body:not(.is-owner) #panel-agence { display: none !important; }
 <script>
 /* Toujours la dernière version : Safari peut rouvrir une copie ancienne de la carte */
 (function () {
-  var BUILD = '4a13c2c2a8';
+  var BUILD = 'd175554dc3';
   addEventListener('pageshow', function (event) { if (event.persisted) location.reload(); });
   if (!window.fetch || location.protocol !== 'https:') return;
   fetch('https://martimalle.github.io/carte-privee/version.json?t=' + Date.now(), { cache: 'no-store' })
@@ -3231,7 +3231,7 @@ var qrcode = function() {
       roles: 'Réalisateur · Illustrateur 2D et 3D · Spécialiste en IA · Spécialiste en production de jumeaux numériques',
        // film motion design de 68 s, voix off d'après le CV (src/motion)
       portfolio: 'https://martimalle.github.io/portfolio/',
-      cvUrl: `${SITE_URL}cv/CV-Mamadou-Malle-anime-logos-FR.html`, // mon CV, partagé par WhatsApp depuis mon téléphone
+      cvUrl: `${SITE_URL}cv/CV-Mamadou-Malle-anime-logos-FR.html`, // mon CV animé, partagé par WhatsApp depuis mon téléphone
       bio: "Directeur de création, je transforme des briefs en campagnes depuis vingt ans, au Mali puis en Guinée. Graphiste et vidéaste de formation, je construis des plateformes de marque et des campagnes 360° pour plus de 60 marques et institutions, d’Orange à l’UNICEF. Film, motion 3D et IA générative font partie de mes outils au quotidien.",
     },
     en: {
