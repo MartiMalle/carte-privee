@@ -321,7 +321,7 @@ body { background: transparent; }
 .whoami.play .whoami-text { animation: blur-up .8s 1.28s var(--ease-out) backwards; }
 
 /* Onglets en verre liquide dans la carte, entre le poste et le QR */
-.tabbar { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); margin-top: var(--space-3); padding: 5px;
+.tabbar { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: var(--space-3); padding: 5px;
   border-radius: 999px; background: rgba(255,255,255,.08);
   -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.4), inset 0 0 0 1px rgba(255,255,255,.12), 0 10px 24px rgba(0,0,0,.25); }
@@ -329,7 +329,7 @@ body { background: transparent; }
   font-weight: 700; font-size: 11px; line-height: 13px; padding: 9px 4px; border-radius: 999px; text-align: center; transition: color .3s; }
 .tab.is-active { color: #fff; }
 /* Goutte de verre qui glisse vers l'onglet choisi en s'étirant */
-.tab-drop { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 3); border-radius: 999px;
+.tab-drop { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 4); border-radius: 999px;
   background: linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,.1));
   box-shadow: inset 0 1px 0 rgba(255,255,255,.75), inset 0 -1px 0 rgba(255,255,255,.18), 0 6px 16px rgba(0,0,0,.3);
   transform: translateX(calc(var(--tab, 0) * 100%)); transition: transform .65s cubic-bezier(.34, 1.45, .64, 1); }
@@ -514,7 +514,7 @@ body { background: transparent; }
 body.is-owner .owner-only { display: revert !important; }
 body.is-owner .contact-btn.owner-only { display: grid !important; }
 /* Onglets et QR codes : réservés à mon téléphone, jamais affichés chez l'interlocuteur */
-body:not(.is-owner) .tabbar, body:not(.is-owner) #panel-card, body:not(.is-owner) #panel-whatsapp, body:not(.is-owner) #qrAgency { display: none !important; }
+body:not(.is-owner) .tabbar, body:not(.is-owner) #panel-card, body:not(.is-owner) #panel-whatsapp, body:not(.is-owner) #panel-cv, body:not(.is-owner) #qrAgency { display: none !important; }
 /* Boutons « Ajouter à mes contacts » et « Prendre rendez-vous » : seulement chez l'interlocuteur */
 body.is-owner .cta { display: none !important; }
 /* Sur mon interface : Qui suis-je, Réalisations, Contacts et Mes outils repliés par défaut, réouverts d'un clic */
@@ -651,7 +651,7 @@ body:not(.is-owner) #panel-agence { display: none !important; }
 <script>
 /* Toujours la dernière version : Safari peut rouvrir une copie ancienne de la carte */
 (function () {
-  var BUILD = 'd175554dc3';
+  var BUILD = '8039bdea6e';
   addEventListener('pageshow', function (event) { if (event.persisted) location.reload(); });
   if (!window.fetch || location.protocol !== 'https:') return;
   fetch('https://martimalle.github.io/carte-privee/version.json?t=' + Date.now(), { cache: 'no-store' })
@@ -722,6 +722,7 @@ body:not(.is-owner) #panel-agence { display: none !important; }
         <button class="tab is-active" type="button" role="tab" id="tab-card" data-tab="card" aria-selected="true" aria-controls="panel-card" aria-haspopup="menu" aria-expanded="false" data-i18n="tab.card"></button>
         <button class="tab" type="button" role="tab" id="tab-whatsapp" data-tab="whatsapp" aria-selected="false" aria-controls="panel-whatsapp" data-i18n="tab.whatsapp"></button>
         <button class="tab" type="button" role="tab" id="tab-agence" data-tab="agence" aria-selected="false" aria-controls="panel-agence" data-i18n="tab.agency"></button>
+        <button class="tab" type="button" role="tab" id="tab-cv" data-tab="cv" aria-selected="false" aria-controls="panel-cv" data-i18n="tab.cv"></button>
       </div>
       <div class="tab-panels">
         <div class="scan tab-panel" id="panel-card" role="tabpanel" aria-labelledby="tab-card">
@@ -736,6 +737,10 @@ body:not(.is-owner) #panel-agence { display: none !important; }
           <button class="qr" id="qrAgency" type="button" data-hint-key="hint.agency"></button>
           <a class="wa-share" id="agencyShare" target="_blank" rel="noopener" data-i18n-aria="agency.shareWa"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
           <p class="caption" id="agencyCaption"><strong data-i18n="agency.capTitle"></strong><span id="agencyName"></span><a class="caption-link" id="agencyLink" target="_blank" rel="noopener"></a></p>
+        </div>
+        <div class="scan tab-panel" id="panel-cv" role="tabpanel" aria-labelledby="tab-cv" hidden>
+          <button class="qr" id="qrCv" type="button" data-hint-key="hint.cv"></button>
+          <p class="caption" id="cvCaption"><strong data-i18n="cv.capTitle"></strong><span data-i18n="cv.capText"></span><a class="caption-link" id="cvLink" target="_blank" rel="noopener" data-i18n="cv.open"></a></p>
         </div>
       </div>
     </div>
@@ -3287,6 +3292,8 @@ var qrcode = function() {
       'owner.linkedin': 'Bannière LinkedIn', 'owner.signature': 'Copier ma signature e-mail',
       'sections.show': 'Afficher ma présentation', 'sections.hide': 'Masquer ma présentation',
       'cv.share': 'Partager mon CV sur WhatsApp', 'cv.message': 'Bonjour, voici mon CV :',
+      'tab.cv': 'Mon CV', 'cv.capTitle': 'Mon CV en ligne', 'cv.capText': 'S’ouvre comme une page web.', 'cv.open': 'Ouvrir mon CV →',
+      'hint.cv': 'Scannez maintenant pour ouvrir mon CV.', 'salon.cv': 'Mon CV',
       'nc.open': 'Enregistrer un nouveau contact', close: 'Fermer', 'nc.kicker': 'Nouveau contact', 'nc.title1': 'Enregistrer', 'nc.title2': 'un contact',
       'nc.first': 'Prénom *', 'nc.last': 'Nom *', 'nc.phone': 'Numéro', 'nc.email': 'Adresse e-mail', 'nc.firstContact': 'Premier contact',
       'nc.hint': 'Où et comment vous vous êtes rencontrés. Date ajoutée automatiquement :', 'nc.save': 'Enregistrer dans mes contacts',
@@ -3325,6 +3332,8 @@ var qrcode = function() {
       'owner.linkedin': 'LinkedIn banner', 'owner.signature': 'Copy my email signature',
       'sections.show': 'Show my profile', 'sections.hide': 'Hide my profile',
       'cv.share': 'Share my CV on WhatsApp', 'cv.message': 'Hello, here is my CV:',
+      'tab.cv': 'My CV', 'cv.capTitle': 'My CV online', 'cv.capText': 'Opens as a web page.', 'cv.open': 'Open my CV →',
+      'hint.cv': 'Scan now to open my CV.', 'salon.cv': 'My CV',
       'nc.open': 'Save a new contact', close: 'Close', 'nc.kicker': 'New contact', 'nc.title1': 'Save', 'nc.title2': 'a contact',
       'nc.first': 'First name *', 'nc.last': 'Last name *', 'nc.phone': 'Phone', 'nc.email': 'Email address', 'nc.firstContact': 'First contact',
       'nc.hint': 'Where and how you met. Date added automatically:', 'nc.save': 'Save to my contacts',
@@ -3535,6 +3544,7 @@ var qrcode = function() {
     renderWhatsApp(p);
     renderAgency(p);
     renderCvShare(p);
+    renderCvQr(p);
   }
 
   // ---------- Qui suis-je ? ----------
@@ -3563,6 +3573,15 @@ var qrcode = function() {
   }
 
   // ---------- Onglet Présentation Agence : son propre QR (lien de la présentation, sinon le site) ----------
+  // ---------- Onglet Mon CV : son propre QR, le CV s'ouvre comme une page web ----------
+  function renderCvQr(p) {
+    $('qrCv').hidden = !p.cvUrl;
+    $('cvCaption').hidden = !p.cvUrl;
+    if (!p.cvUrl) return;
+    $('qrCv').innerHTML = qrToSvg(makeQr(p.cvUrl));
+    $('cvLink').href = p.cvUrl;
+  }
+
   // ---------- Mes CV : partage via WhatsApp (bouton visible par moi seul) ----------
   function renderCvShare(p) {
     const share = $('cvShare');
@@ -4171,7 +4190,7 @@ var qrcode = function() {
   }, true);
 
   // ---------- Onglets dans la carte : Ma carte, Mon WhatsApp, Présentation Agence ----------
-  const TAB_ORDER = ['card', 'whatsapp', 'agence'];
+  const TAB_ORDER = ['card', 'whatsapp', 'agence', 'cv'];
   let currentTab = 'card';
 
   function showTab(name) {
@@ -4629,6 +4648,7 @@ var qrcode = function() {
       { label: t('salon.card'), url: cardUrl('salon') },
       digits && { label: t('salon.whatsapp'), url: `https://wa.me/${digits}` },
       p.portfolio && { label: t('salon.agency'), url: p.portfolio },
+      p.cvUrl && { label: t('salon.cv'), url: p.cvUrl },
     ].filter(Boolean);
   }
   function showSalonItem() {
