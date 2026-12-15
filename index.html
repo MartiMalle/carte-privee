@@ -650,7 +650,7 @@ body:not(.is-owner) #panel-agence { display: none !important; }
 <script>
 /* Toujours la dernière version : Safari peut rouvrir une copie ancienne de la carte */
 (function () {
-  var BUILD = '8039bdea6e';
+  var BUILD = 'a26a1bceab';
   addEventListener('pageshow', function (event) { if (event.persisted) location.reload(); });
   if (!window.fetch || location.protocol !== 'https:') return;
   fetch('https://martimalle.github.io/carte-privee/version.json?t=' + Date.now(), { cache: 'no-store' })
@@ -3983,7 +3983,7 @@ var qrcode = function() {
   }
 
   // ---------- 3D : inclinaison au doigt, à la souris et au gyroscope ----------
-  const TILT_ENABLED = false; // carte privée : la carte reste à plat
+  const TILT_ENABLED = false; // la carte reste à plat (ni souris, ni gyroscope)
   const TILT_MAX_X_DEG = 8;
   const TILT_MAX_Y_DEG = 11;
   const TILT_SMOOTHING = 0.08;
